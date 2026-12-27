@@ -1,4 +1,4 @@
-# Light or dark admin skin, kept in the session (separate from the app user's skin).
+# Admin skin (ADMIN_THEMES), kept in the session (separate from the app user's skin).
 class Admin::ThemesController < Admin::BaseController
   def update
     session[:admin_theme] = params[:theme].presence_in(ADMIN_THEMES.keys) || DEFAULT_ADMIN_THEME

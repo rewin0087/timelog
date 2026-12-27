@@ -34,7 +34,7 @@ For the admin, sign in at `/admin`. In development, `db:seed` creates a super ad
 
 - **Landing:** sign in (`/session/new`) and sign up share a landing page with the Time.log intro, feature cards, an animated preview card, and an animated background (drifting colour blobs, a moving grid, rising rings). The animations are switched off when the system asks for reduced motion.
 - **Navigation** lives in a left sidebar. On desktop, the round arrow on its edge collapses it to an icon rail (page names show on hover; skins and sign out are hidden until it's expanded). The choice is kept in a `sidebar` cookie, so the server renders the same state on every page. Page changes use the View Transitions API: the old page slides off one window edge while the new one slides in from the other, both moving together. Moving down the sidebar (or forward) slides in from the right; moving up, or the browser's Back button, slides in from the left. The distance is measured from the page to the window edge, so it reaches the edges on any screen width. Visits to the same page (form saves, month paging) cross-fade instead. Lock and unlock use a shutter animation.
-- **Skins:** 13 colour themes, picked from the swatches in the sidebar: Violet (default), Ocean, Sunset, Forest, Candy, Midnight, Rainbow, Lemonade, Ruby, Slate, Mocha, Neon, and Aurora. Midnight, Neon, and Aurora are dark. The choice is saved in the Rails session, so it resets to Violet after signing out. Skins are listed in `app/models/theme.rb` and defined as CSS custom properties in `app/assets/stylesheets/application.css`.
+- **Skins:** 16 colour themes, picked from the swatches in the sidebar: Violet (default), Ocean, Sunset, Forest, Candy, Midnight, Rainbow, Lemonade, Ruby, Slate, Mocha, Neon, Aurora, Crystal, Glass, and Dark Glass. Midnight, Neon, Aurora, and Dark Glass are dark. The choice is saved in the Rails session, so it resets to Violet after signing out. Skins are listed in `app/models/theme.rb` and defined as CSS custom properties in `app/assets/stylesheets/application.css`.
 - **Mobile:** at 860px and below, the sidebar becomes a top bar with a bottom tab bar, and skins and sign out move to the avatar menu. At 640px and below, tables become stacked cards and forms go single-column. On phones, PDF previews open in a new tab rather than a modal.
 
 ### Onboarding (`/onboarding`)
@@ -197,7 +197,7 @@ Permissions are checked on the server for every action (`Administrator#can?`). T
   - **Invoices:** billed vs logged hours, and the same Generate invoice form as the app (month or custom dates, extra items, tax, style, draft preview), plus preview, download, and delete.
   - **Details:** edit the account, profile, invoicing, PDF style defaults, and bank details; reset the lock code; sign out everywhere; delete the user (with all their data).
 - **Administrators** (super admins only): create, edit access levels, and remove administrator accounts.
-- **Light / dark skin** toggle in the sidebar, saved in the admin session.
+- **Skin** toggle in the sidebar (Light, Dark, Crystal, Glass, or Dark Glass), saved in the admin session.
 
 **Masked data:** bank details are always shown partly hidden (e.g. `••••••5678`). Only super admins receive the full values (behind an eye button); for other levels the full values are never sent to the browser. Bank fields on the edit form start empty, and blank fields keep the stored values.
 

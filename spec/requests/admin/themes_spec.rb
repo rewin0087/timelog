@@ -21,6 +21,15 @@ RSpec.describe "Admin skin" do
     expect(body_theme).to eq("midnight")
   end
 
+  it "offers the crystal and glass skins" do
+    %w[crystal glass dark-glass].each do |key|
+      patch admin_theme_path, params: { theme: key }
+      get admin_root_path
+      expect(body_theme).to eq(key)
+      expect(Nokogiri::HTML(response.body).at_css(".skin-option.active").ancestors("form").first["data-theme-key"]).to eq(key)
+    end
+  end
+
   it "ignores unknown skins and leaves the app user's skin alone" do
     patch admin_theme_path, params: { theme: "neon" }
     get admin_root_path

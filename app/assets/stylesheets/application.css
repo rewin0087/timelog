@@ -14,7 +14,7 @@
 [data-theme=forest] { --fg:#10291b; --accent:#15803d; --accent-2:#65a30d; --accent-soft:#e3f6e8; --line:#e2efe5; --bg:#f3f8f3; --field-line:#cfe3d4; --row-hover:#f7fcf8; }
 [data-theme=candy]  { --fg:#3a1740; --accent:#db2777; --accent-2:#8b5cf6; --accent-soft:#fde7f3; --line:#f5e3f0; --bg:#fdf4fa; --field-line:#efd3e7; --row-hover:#fff8fc; --radius:22px; }
 /* Dark skins share one base, then set their own colours */
-:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora]) {
+:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora], [data-theme=dark-glass]) {
   color-scheme:dark;
   --fg:#e7e7fb; --muted:#9a9ac0; --line:#26244a; --bg:#0b0a1c; --surface:#15142b;
   --accent:#818cf8; --accent-2:#c084fc; --accent-soft:rgba(129,140,248,.14); --danger:#fb7185;
@@ -44,6 +44,45 @@
 [data-theme=ruby]     { --fg:#3b0a14; --accent:#be123c; --accent-2:#f43f5e; --accent-soft:#ffe4ea; --line:#f5e0e5; --bg:#fdf5f7; --field-line:#efcfd7; --row-hover:#fff8fa; }
 [data-theme=slate]    { --fg:#0f172a; --muted:#64748b; --accent:#334155; --accent-2:#64748b; --accent-soft:#eef1f5; --line:#e5e9ef; --bg:#f6f7f9; --field-line:#d5dbe3; --row-hover:#f8fafc; --radius:10px; }
 [data-theme=mocha]    { --fg:#2b1a0e; --muted:#7c6553; --accent:#92400e; --accent-2:#c08552; --accent-soft:#f6ebdf; --line:#eee2d4; --bg:#faf5ef; --field-line:#e3d3c0; --row-hover:#fcf8f3; }
+/* Glass skins: only in-flow panels are see-through. --surface stays opaque because tooltips, menus and the mobile bar use it. */
+[data-theme=crystal] {
+  --fg:#0b2b3c; --muted:#456274; --accent:#0e7490; --accent-2:#4f46e5; --accent-soft:rgba(14,116,144,.1); --line:#cfe3ec; --bg:#e6f4fa; --surface:#f8fdff;
+  --field-bg:rgba(255,255,255,.8); --field-line:#b3d0dd; --row-hover:rgba(255,255,255,.6); --chrome:rgba(244,252,255,.66); --radius:6px;
+  --panel:linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.58) 45%, rgba(236,233,255,.72) 75%, rgba(255,255,255,.82));
+  --panel-line:rgba(255,255,255,.95); --panel-blur:3px;
+  --shadow:inset 0 0 0 1px rgba(125,211,252,.35), 0 12px 30px -14px rgba(14,80,120,.4);
+  background-image:
+    linear-gradient(118deg, transparent 22%, rgba(255,255,255,.75) 22% 34%, transparent 34%),
+    linear-gradient(62deg, transparent 48%, rgba(165,180,252,.35) 48% 63%, transparent 63%),
+    linear-gradient(152deg, rgba(103,232,249,.4) 26%, transparent 26% 68%, rgba(240,171,252,.3) 68%);
+}
+[data-theme=glass] {
+  --fg:#172040; --muted:#4b5573; --accent:#2563eb; --accent-2:#7c3aed; --accent-soft:rgba(37,99,235,.1); --line:rgba(71,85,140,.18); --bg:#dfe8fb; --surface:#f7f9ff;
+  --field-bg:rgba(255,255,255,.7); --field-line:rgba(71,85,140,.3); --row-hover:rgba(255,255,255,.45); --chrome:rgba(255,255,255,.5); --radius:22px;
+  --panel:rgba(255,255,255,.6); --panel-line:rgba(255,255,255,.85); --panel-blur:20px;
+  --shadow:inset 0 1px 0 #fff, 0 12px 32px -12px rgba(31,38,105,.28);
+  background-image:
+    radial-gradient(circle at 24% 12%, rgba(96,165,250,.65) 0 170px, transparent 300px),
+    radial-gradient(circle at 92% 38%, rgba(244,114,182,.5) 0 190px, transparent 330px),
+    radial-gradient(circle at 42% 96%, rgba(167,139,250,.6) 0 210px, transparent 360px);
+}
+[data-theme=dark-glass] {
+  --fg:#eef2ff; --muted:#a9b4d0; --accent:#7dd3fc; --accent-2:#c4b5fd; --accent-soft:rgba(125,211,252,.14); --line:rgba(255,255,255,.12); --bg:#070b16; --surface:#141a2a;
+  --grad:linear-gradient(135deg, #2563eb, #7c3aed);
+  --field-bg:rgba(5,9,20,.5); --field-line:rgba(255,255,255,.2); --row-hover:rgba(255,255,255,.06); --chrome:rgba(13,18,32,.55); --radius:22px;
+  --panel:rgba(20,27,46,.6); --panel-line:rgba(255,255,255,.16); --panel-blur:20px;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 16px 40px -14px rgba(0,0,0,.7);
+  background-image:
+    radial-gradient(circle at 24% 12%, rgba(37,99,235,.55) 0 150px, transparent 320px),
+    radial-gradient(circle at 92% 38%, rgba(147,51,234,.45) 0 170px, transparent 350px),
+    radial-gradient(circle at 42% 96%, rgba(13,148,136,.45) 0 180px, transparent 370px);
+}
+[data-theme=dark-glass] :is(.stat-value, .admin-kpi-value) { background-image:linear-gradient(135deg, var(--accent), var(--accent-2)); }
+[data-theme=dark-glass] .hero :is(input[type=submit], .hero-tab[aria-selected=true], .hero-option.active) { color:#1d4ed8; }
+:is([data-theme=crystal], [data-theme=glass], [data-theme=dark-glass]) :is(.card:not(.hero), .stat, .admin-kpi, .admin-card:not(.is-god)) {
+  background:var(--panel); border-color:var(--panel-line);
+  backdrop-filter:blur(var(--panel-blur)) saturate(150%); -webkit-backdrop-filter:blur(var(--panel-blur)) saturate(150%);
+}
 [data-theme=rainbow] {
   --accent:#7c3aed; --accent-2:#ec4899; --accent-soft:#f3edff;
   --grad:linear-gradient(110deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #6366f1, #a855f7, #ec4899, #ef4444);
@@ -55,9 +94,9 @@
   background-size:200% 100%; animation:rainbow-shift 6s linear infinite;
 }
 [data-theme=rainbow] .hero input[type=submit] { background:#fff; animation:none; }
-:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora]) .hero input[type=text] { color:#1e1b4b; }
-:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora]) .notice { background:rgba(16,185,129,.12); color:#6ee7b7; border-color:rgba(16,185,129,.3); }
-:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora]) .alert { background:rgba(244,63,94,.12); color:#fda4af; border-color:rgba(244,63,94,.3); }
+:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora], [data-theme=dark-glass]) .hero input[type=text] { color:#1e1b4b; }
+:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora], [data-theme=dark-glass]) .notice { background:rgba(16,185,129,.12); color:#6ee7b7; border-color:rgba(16,185,129,.3); }
+:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora], [data-theme=dark-glass]) .alert { background:rgba(244,63,94,.12); color:#fda4af; border-color:rgba(244,63,94,.3); }
 
 * { box-sizing: border-box; }
 body {
@@ -249,7 +288,7 @@ h3 { margin:12px 0 0; font-size:13px; text-transform:uppercase; letter-spacing:.
 /* While typing, switch to a light panel with dark text so what you write is easy to read. */
 /* Focus also adds equal padding above and below, so the box grows a little and the text sits in its vertical middle. */
 .hero .todo-input:focus { padding:18px 16px; min-height:calc(1.45em + 36px); background:rgba(255,255,255,.95); color:var(--fg); border-bottom-color:transparent; border-radius:10px; box-shadow:0 6px 16px -6px rgba(0,0,0,.3); }
-:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora]) .hero .todo-input:focus { color:#1e1b4b; }
+:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora], [data-theme=dark-glass]) .hero .todo-input:focus { color:#1e1b4b; }
 
 /* Stats */
 .stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:24px; }
@@ -519,7 +558,7 @@ kbd { padding:1px 6px; border:1px solid var(--line); border-bottom-width:2px; bo
   --bar-muted:color-mix(in srgb, var(--muted) 42%, var(--surface)); --bar-soft:color-mix(in srgb, var(--accent) 45%, var(--surface));
   --grid-line:color-mix(in srgb, var(--line) 80%, transparent);
 }
-:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora]) {
+:is([data-theme=midnight], [data-theme=neon], [data-theme=aurora], [data-theme=dark-glass]) {
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#a78bfa; --s5:#94a3b8; --good:#6ee7b7; --good-soft:rgba(16,185,129,.14); --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
 }
 .tone-accent { background:var(--accent); } .tone-soft { background:var(--bar-soft); } .tone-muted { background:var(--bar-muted); }
@@ -1005,7 +1044,7 @@ body.admin:not(.with-sidebar) main { position:relative; z-index:1; }
 .masked-list dt, .fact-list dt { color:var(--muted); font-size:12px; font-weight:600; }
 .masked-list dd, .fact-list dd { margin:0; font-weight:600; }
 .side-actions { display:grid; gap:8px; } .side-actions form, .side-actions .btn { width:100%; }
-.danger-zone { border-color:color-mix(in srgb, var(--danger) 45%, var(--line)); }
+.danger-zone { --panel-line:color-mix(in srgb, var(--danger) 45%, var(--line)); border-color:var(--panel-line); }
 .danger-zone h2 { color:var(--danger); }
 .admin-quick-add { margin:18px 0 10px; padding:14px; border-radius:14px; background:var(--accent-soft); }
 .item-actions { display:inline-flex; gap:14px; align-items:center; font-size:13px; }
@@ -1044,15 +1083,16 @@ body.admin:not(.with-sidebar) main { position:relative; z-index:1; }
 .form-divider { margin:18px 0 6px; padding-top:14px; border-top:1px solid var(--line); }
 .form-divider:first-of-type { margin-top:0; padding-top:0; border-top:0; }
 
-/* Admin light/dark toggle (layouts/admin). Gold accents get a darker shade on the light skin for contrast. */
+/* Admin skin toggle (layouts/admin). Gold accents get a darker shade on the light skins for contrast. */
 .admin-skin { display:grid; gap:8px; padding:0 8px; }
 .skin-toggle { display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:3px; border-radius:12px; background:var(--accent-soft); }
 .skin-toggle form { display:contents; }
+.skin-toggle form:last-child .skin-option { grid-column:1 / -1; }
 .skin-option { display:flex; align-items:center; justify-content:center; gap:6px; padding:7px 10px; border:0; border-radius:9px; background:none; color:var(--muted); font:600 13px/1 inherit; cursor:pointer; transition:background .15s, color .15s; }
 .skin-option:hover { color:var(--fg); }
 .skin-option.active { background:var(--surface); color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.18); }
-body.admin[data-theme=violet] { --god:#b45309; --god-soft:#fef3c7; }
-body.admin[data-theme=violet] .admin-card.is-god { background:linear-gradient(160deg, #fffbeb, var(--surface) 55%); }
+body.admin:is([data-theme=violet], [data-theme=crystal], [data-theme=glass]) { --god:#b45309; --god-soft:#fef3c7; }
+body.admin:is([data-theme=violet], [data-theme=crystal], [data-theme=glass]) .admin-card.is-god { background:linear-gradient(160deg, #fffbeb, var(--surface) 55%); }
 
 /* Generate invoice form with optional extra items and tax (invoices/_generate_form) */
 .invoice-form { display:grid; gap:14px; }

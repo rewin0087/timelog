@@ -29,7 +29,7 @@
           <div class="admin-skin" data-controller="theme" data-action="submit->theme#choose">
             <span class="skins-label">Skin</span>
             <div class="skin-toggle" role="group" aria-label="Admin skin">
-              <% [ [ "light", "☀", "Light" ], [ "dark", "☾", "Dark" ] ].each do |key, icon, label| %>
+              <% [ [ "light", "☀", "Light" ], [ "dark", "☾", "Dark" ], [ "crystal", "◇", "Crystal" ], [ "glass", "○", "Glass" ], [ "dark-glass", "●", "Dark Glass" ] ].each do |key, icon, label| %>
                 <%= button_to admin_theme_path, method: :patch, params: { theme: key }, class: ["skin-option", ("active" if admin_theme == key)],
                       aria: { pressed: admin_theme == key }, form: { data: { theme_key: Admin::BaseController::ADMIN_THEMES.fetch(key) } } do %><span aria-hidden="true"><%= icon %></span> <%= label %><% end %>
               <% end %>

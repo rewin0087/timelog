@@ -15,7 +15,10 @@ class Theme
     Skin.new("slate",    "Slate",    "linear-gradient(135deg,#334155,#94a3b8)"),
     Skin.new("mocha",    "Mocha",    "linear-gradient(135deg,#78350f,#d4a373)"),
     Skin.new("neon",     "Neon",     "linear-gradient(135deg,#0f0a1e 30%,#ff2bd6 65%,#22d3ee)"),
-    Skin.new("aurora",   "Aurora",   "linear-gradient(135deg,#052e2b 25%,#34d399 60%,#a78bfa)")
+    Skin.new("aurora",   "Aurora",   "linear-gradient(135deg,#052e2b 25%,#34d399 60%,#a78bfa)"),
+    Skin.new("crystal",    "Crystal",    "linear-gradient(118deg,#a5f3fc 35%,#fff 35% 50%,#c7d2fe 50% 70%,#f5d0fe 70%)"),
+    Skin.new("glass",      "Glass",      "linear-gradient(135deg,#93c5fd,#fff 50%,#f9a8d4)"),
+    Skin.new("dark-glass", "Dark Glass", "linear-gradient(135deg,#1d4ed8,#0b1020 50%,#7c3aed)")
   ].freeze
 
   DEFAULT = "violet"

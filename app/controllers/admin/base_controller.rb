@@ -1,8 +1,8 @@
 # Back office. Separate from the app: its own accounts (Administrator), cookie, layout, and no screen lock.
 # Every signed-in administrator can view; actions that change data call `require_permission!`.
 class Admin::BaseController < ActionController::Base
-  # Admin skins: light or dark, mapped to app skins (see app/models/theme.rb).
-  ADMIN_THEMES = { "dark" => "midnight", "light" => "violet" }.freeze
+  # Admin skins, mapped to app skins (see app/models/theme.rb).
+  ADMIN_THEMES = { "dark" => "midnight", "light" => "violet", "crystal" => "crystal", "glass" => "glass", "dark-glass" => "dark-glass" }.freeze
   DEFAULT_ADMIN_THEME = "dark"
 
   allow_browser versions: :modern
