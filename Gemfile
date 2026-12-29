@@ -52,7 +52,7 @@ gem "matrix", "~> 0.4.3"
 gem "dotenv-rails", "~> 3.2", groups: %i[development test]
 
 group :development, :test do
-  gem "rspec-rails", "~> 8.0"
+  gem "rspec-rails", "~> 8.1"
   gem "factory_bot_rails"
 end
 
